@@ -1,0 +1,257 @@
+# i3 config file (v4)
+# https://i3wm.org/docs/userguide.html
+
+# ---------------------------------------------------------------------------
+# Variables
+# ---------------------------------------------------------------------------
+
+# Modifier key: Mod4 = Super/Windows key, Mod1 = Alt
+set $mod Mod4
+
+# Direction keys (vim-style + arrow keys supported throughout)
+set $left h
+set $down j
+set $up k
+set $right l
+
+# Workspace names
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# Default terminal and application launcher
+set $terminal i3-sensible-terminal
+set $menu dmenu_run -fn "monospace:size=11" -nb "#282828" -nf "#ebdbb2" -sb "#458588" -sf "#ebdbb2"
+
+# ---------------------------------------------------------------------------
+# General Settings
+# ---------------------------------------------------------------------------
+
+# Font for window titles and bar (unless overridden)
+font pango:DejaVu Sans Mono 10
+
+# Use Mouse+$mod to drag floating windows
+floating_modifier $mod
+
+# Do not follow the mouse focus
+focus_follows_mouse no
+
+# Hide borders when there is only one window on a workspace
+hide_edge_borders smart
+
+# Default layout: split (other options: stacking, tabbed)
+workspace_layout default
+
+# Window border style: pixel eliminates title bars
+default_border pixel 2
+default_floating_border pixel 2
+
+# ---------------------------------------------------------------------------
+# Key Bindings: Applications
+# ---------------------------------------------------------------------------
+
+# Start a terminal
+bindsym $mod+Return exec $terminal
+
+# Start application launcher
+bindsym $mod+d exec $menu
+
+# Lock screen
+bindsym $mod+Shift+x exec i3lock -c 282828
+
+# Screenshot (requires scrot)
+bindsym Print exec --no-startup-id scrot '%Y-%m-%d_%H-%M-%S_$wx$h.png' -e 'mv $f ~/Pictures/screenshots/'
+bindsym $mod+Print exec --no-startup-id scrot -s '%Y-%m-%d_%H-%M-%S_$wx$h.png' -e 'mv $f ~/Pictures/screenshots/'
+
+# ---------------------------------------------------------------------------
+# Key Bindings: Window Management
+# ---------------------------------------------------------------------------
+
+# Kill focused window
+bindsym $mod+Shift+q kill
+
+# Change focus (vim keys)
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+
+# Change focus (arrow keys)
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Move focused window (vim keys)
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+
+# Move focused window (arrow keys)
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Split orientation
+bindsym $mod+b split h
+bindsym $mod+v split v
+
+# Toggle fullscreen for focused container
+bindsym $mod+f fullscreen toggle
+
+# Change container layout
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# Toggle tiling / floating
+bindsym $mod+Shift+space floating toggle
+
+# Change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+# Focus parent / child container
+bindsym $mod+a focus parent
+bindsym $mod+Shift+a focus child
+
+# ---------------------------------------------------------------------------
+# Key Bindings: Workspaces
+# ---------------------------------------------------------------------------
+
+# Switch to workspace
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# Move workspace to another monitor
+bindsym $mod+Ctrl+$left move workspace to output left
+bindsym $mod+Ctrl+$right move workspace to output right
+
+# ---------------------------------------------------------------------------
+# Key Bindings: Resize Mode
+# ---------------------------------------------------------------------------
+
+mode "resize" {
+    bindsym $left resize shrink width 5 px or 5 ppt
+    bindsym $down resize grow height 5 px or 5 ppt
+    bindsym $up resize shrink height 5 px or 5 ppt
+    bindsym $right resize grow width 5 px or 5 ppt
+
+    bindsym Left resize shrink width 5 px or 5 ppt
+    bindsym Down resize grow height 5 px or 5 ppt
+    bindsym Up resize shrink height 5 px or 5 ppt
+    bindsym Right resize grow width 5 px or 5 ppt
+
+    # Return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+# ---------------------------------------------------------------------------
+# Key Bindings: Session Management
+# ---------------------------------------------------------------------------
+
+# Reload the configuration file
+bindsym $mod+Shift+c reload
+
+# Restart i3 in-place (preserves layout/session)
+bindsym $mod+Shift+r restart
+
+# Exit i3 (logs out of X session)
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+
+# ---------------------------------------------------------------------------
+# Status Bar
+# ---------------------------------------------------------------------------
+
+bar {
+    status_command i3status -c ~/.config/i3/i3status.conf
+    position top
+    tray_output primary
+
+    colors {
+        background #282828
+        statusline #ebdbb2
+        separator  #666666
+
+        #                  border  bg      text
+        focused_workspace  #458588 #458588 #ebdbb2
+        active_workspace   #282828 #282828 #ebdbb2
+        inactive_workspace #282828 #282828 #928374
+        urgent_workspace   #cc241d #cc241d #ebdbb2
+    }
+}
+
+# ---------------------------------------------------------------------------
+# Window Colors (Gruvbox-inspired)
+# ---------------------------------------------------------------------------
+
+# class                 border  bg      text    indicator child_border
+client.focused          #458588 #458588 #ebdbb2 #83a598   #458588
+client.focused_inactive #282828 #282828 #928374 #282828   #282828
+client.unfocused        #282828 #282828 #928374 #282828   #282828
+client.urgent           #cc241d #cc241d #ebdbb2 #cc241d   #cc241d
+client.placeholder      #282828 #282828 #ebdbb2 #282828   #282828
+client.background       #282828
+
+# ---------------------------------------------------------------------------
+# Window Rules
+# ---------------------------------------------------------------------------
+
+# Float dialog windows by default
+for_window [window_role="dialog"] floating enable
+for_window [window_role="pop-up"] floating enable
+for_window [window_type="dialog"] floating enable
+
+# Float common utility windows
+for_window [class="Pavucontrol"] floating enable
+for_window [class="Lxappearance"] floating enable
+for_window [class="Nm-connection-editor"] floating enable
+for_window [class="File-roller"] floating enable
+
+# ---------------------------------------------------------------------------
+# Autostart
+# ---------------------------------------------------------------------------
+
+# Notification daemon
+exec --no-startup-id dunst
+
+# Network Manager applet
+exec --no-startup-id nm-applet
+
+# Compositor for transparency and vsync
+exec --no-startup-id picom --daemon
+
+# Set wallpaper (uncomment and adjust path)
+# exec --no-startup-id feh --bg-scale ~/Pictures/wallpaper.png
